@@ -183,3 +183,14 @@ html body :is(a,button,[role="button"],[sc-camel-on-click]):is(.nav-cta,.mobile-
 @media(hover:hover){
 html body :is(a,button,[role="button"],[sc-camel-on-click]):is(.nav-cta,.mobile-nav-cta,.mobile-nav-talk,.footer-start,.lh-v4-cta,.ls-v4-testimonial-arrow,.ce-btn,.ce-case-btn,.lwp-button,.lap-button,.lfp-button,.lapp-button,.lscp-button,.la-btn,.ls-error-button,.ga-apply-main,.contact-calendar-link,.contact-email-link,.ls-social-primary,.ls-social-secondary,[class$="-btn"],[class$="-button"],[style*="border-radius:999px"],[style*="border-radius:100px"],[style*="border-radius:50%"]):not(.ls-v4-testimonial-dot):not([aria-pressed]):is(.nav-cta,.mobile-nav-cta,[style*="background:#1419E0"],[style*="background:#1419e0"]):hover{background-color:#3035ed!important;border-color:#3035ed!important;}
 }
+
+/* Footer: stationary, high-contrast interaction on the dark background. */
+html body footer.low-footer :is(.footer-linkcol,.footer-bottom-new) a{transition:color .18s ease,text-decoration-color .18s ease!important;transform:none!important;translate:none!important}
+@media(hover:hover){
+html body footer.low-footer :is(.footer-linkcol,.footer-bottom-new) a:hover{color:#a9bcff!important;-webkit-text-fill-color:#a9bcff!important;text-decoration:underline!important;text-underline-offset:4px;text-decoration-thickness:1px}
+html body footer.low-footer :is(.ai-row,.footer-social-links) a:hover{background-color:#29366a!important;border-color:#a9bcff!important;color:#fff!important}
+}
+html body footer.low-footer :is(.footer-linkcol,.footer-bottom-new) a:active{color:#fff!important;-webkit-text-fill-color:#fff!important;text-decoration:underline!important;text-underline-offset:4px}
+html body footer.low-footer :is(.ai-row,.footer-social-links) a{transform:none!important;translate:none!important;scale:none!important;transition:background-color .18s ease,border-color .18s ease,color .18s ease!important}
+html body footer.low-footer :is(.ai-row,.footer-social-links) a:active{background-color:#1419e0!important;border-color:#a9bcff!important;color:#fff!important}
+html body footer.low-footer a:focus-visible{outline:2px solid #a9bcff!important;outline-offset:4px}
