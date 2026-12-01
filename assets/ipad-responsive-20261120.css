@@ -214,3 +214,31 @@ html body > footer.low-footer .footer-ai-new .ai-row > a:hover{
 html body > footer.low-footer .footer-grid-new .footer-linkcol > a:active,
 html body > footer.low-footer .footer-bottom-new a:active{color:#fff!important;-webkit-text-fill-color:#fff!important;text-decoration:none!important}
 html body > footer.low-footer .footer-ai-new .ai-row > a:active{background:#1419e0!important;border-color:#a9bcff!important;transform:none!important}
+
+/* Recap promo: scroll away while the primary navigation stays pinned.
+   Scoped to pages with the promo; its original height still reserves initial space. */
+@supports (animation-timeline: scroll(root block)) {
+ html:has(body > .recap-promo) { --recap-offset: var(--recap-banner-h); }
+ html:has(body > .recap-promo) body > .recap-promo { position:absolute!important; }
+ @keyframes low-recap-nav-scroll { from { --recap-offset: var(--recap-banner-h); } to { --recap-offset: 0px; } }
+ @property --recap-offset { syntax:"<length>"; inherits:true; initial-value:0px; }
+ html:has(body > .recap-promo):not(:has(#recap-scroll-script)) {
+   animation:low-recap-nav-scroll linear both;
+   animation-timeline:scroll(root block);
+   animation-range:0px var(--recap-banner-h);
+ }
+ html:has(body > .recap-promo) body > header.site-nav#siteNav,
+ html:has(body > .recap-promo) body > header.site-nav#siteNav.nav-scrolled,
+ html:has(body > .recap-promo) body > .nav-wrap,
+ html:has(body > .recap-promo) body > .nav-wrap.is-scrolled { top:var(--recap-offset)!important; }
+ html:has(body > .recap-promo) { scroll-padding-top:100px!important; }
+ @media(max-width:1366px) {
+  html:has(body > .recap-promo) body > .mobile-nav-panel.mobile-nav-reference,
+  html:has(body > .recap-promo) body > .mobile-nav-panel.mobile-nav-reference.is-open {
+   top:calc(74px + var(--recap-offset))!important;
+   inset-block-start:calc(74px + var(--recap-offset))!important;
+   height:calc(100dvh - 74px - var(--recap-offset))!important;
+   max-height:calc(100dvh - 74px - var(--recap-offset))!important;
+  }
+ }
+}
