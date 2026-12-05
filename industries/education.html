@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Education | lowsignal</title><link rel="canonical" href="https://lowsignal.cl/industries/education"><link rel="icon" href="/assets/profile.png"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@100;200;300;400;500;600;700;800;900&display=swap">
+<style>/* ============================================================
+   lowsignal — Colors & Type foundations
+   "Menos ruido, más señal." (Less noise, more signal)
+   Font: Be Vietnam Pro (Google Fonts — load tag below)
+   ============================================================ */
+
+/* Brand typeface — self-hosted Be Vietnam Pro (uploaded TTFs).
+   Full weight range 100–900 with matching italics. */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Uploaded font — self-hosted and reachable from this stylesheet.
+   NOTE: Fredoka One is a rounded display face and is NOT the documented
+   brand typeface (the brand board specifies Be Vietnam Pro). It is wired
+   here as an OPTIONAL display token (--font-display-alt) only; it is not
+   applied to any default type role. Confirm intent before using brand-wide. */
+
+
+:root {
+  /* Optional uploaded display face — NOT the brand default. */
+  --font-display-alt: 'Fredoka One', ui-rounded, system-ui, sans-serif;
+
+  /* ---------- Brand core ---------- */
+  --ls-blue:        #1419E0;  /* primary electric blue/indigo — the signal */
+  --ls-blue-bright: #144AE0;  /* secondary brighter blue — gradients, hovers */
+  --ls-navy:        #070F22;  /* deep navy — primary dark surface */
+  --ls-black:       #0A0A0A;  /* near-black — logo, max contrast */
+  --ls-white:       #F8F8F8;  /* off-white — primary light surface & ink on dark */
+
+  /* ---------- Blue scale (monochromatic ramp) ---------- */
+  --ls-blue-950: #060828;
+  --ls-blue-900: #0B1066;
+  --ls-blue-800: #0F139E;
+  --ls-blue-700: #1419E0;  /* = --ls-blue */
+  --ls-blue-600: #144AE0;  /* = --ls-blue-bright */
+  --ls-blue-400: #5B7BF0;
+  --ls-blue-200: #B7C4FA;
+  --ls-blue-50:  #EDF1FE;
+
+  /* ---------- Neutral scale ---------- */
+  --ls-ink:      #070F22;  /* darkest neutral / ink on light */
+  --ls-900:      #0E1730;
+  --ls-800:      #16203C;  /* raised surface on navy */
+  --ls-700:      #233056;
+  --ls-600:      #3A456A;
+  --ls-500:      #6B7390;  /* muted body text on dark */
+  --ls-400:      #8B92A8;  /* secondary text on dark */
+  --ls-300:      #C3C8D6;
+  --ls-200:      #E4E7EE;
+  --ls-100:      #F1F2F6;
+  --ls-50:       #F8F8F8;  /* = --ls-white */
+
+  /* ---------- Semantic surfaces & text ---------- */
+  --bg:          var(--ls-navy);   /* default brand surface is dark */
+  --bg-raised:   var(--ls-800);
+  --bg-light:    var(--ls-white);
+  --fg1:         var(--ls-white);  /* primary text on dark */
+  --fg2:         var(--ls-400);    /* secondary text on dark */
+  --fg3:         var(--ls-500);    /* muted/caption on dark */
+  --fg-ink:      var(--ls-ink);    /* primary text on light */
+  --fg-ink-2:    var(--ls-600);    /* secondary text on light */
+  --accent:      var(--ls-blue);
+  --accent-2:    var(--ls-blue-bright);
+  --border:      rgba(91,123,240,0.22);  /* hairline blue-tinted border on dark */
+  --border-soft: rgba(248,248,248,0.10);
+  --border-ink:  rgba(7,15,34,0.12);      /* border on light */
+
+  /* Signature radial corner glow (top-left), seen across brand collateral */
+  --bg-signal: radial-gradient(120% 90% at 0% 0%, #1B2BC9 0%, #0B1240 38%, var(--ls-navy) 72%);
+
+  /* ---------- Type family ---------- */
+  --font-sans: 'Be Vietnam Pro', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* ---------- Type scale (fluid-ready px) ---------- */
+  --text-xs:   12px;
+  --text-sm:   14px;
+  --text-base: 16px;
+  --text-md:   18px;
+  --text-lg:   22px;
+  --text-xl:   28px;
+  --text-2xl:  36px;
+  --text-3xl:  48px;
+  --text-4xl:  64px;
+  --text-5xl:  84px;
+
+  /* Weights */
+  --w-light:    300; /* @kind font */
+  --w-regular:  400; /* @kind font */
+  --w-medium:   500; /* @kind font */
+  --w-semibold: 600; /* @kind font */
+  --w-bold:     700; /* @kind font */
+
+  /* ---------- Spacing (8pt base) ---------- */
+  --sp-1: 4px;  --sp-2: 8px;  --sp-3: 12px; --sp-4: 16px;
+  --sp-5: 24px; --sp-6: 32px; --sp-7: 48px; --sp-8: 64px;
+  --sp-9: 96px; --sp-10: 128px;
+
+  /* ---------- Radii ---------- */
+  --r-sm:   6px;
+  --r-md:   10px;
+  --r-lg:   16px;
+  --r-xl:   24px;
+  --r-pill: 999px;   /* capsule buttons & tags — a signature shape */
+
+  /* ---------- Shadows / elevation (restrained) ---------- */
+  --shadow-sm: 0 1px 2px rgba(7,15,34,0.16);
+  --shadow-md: 0 8px 24px rgba(7,15,34,0.28);
+  --shadow-lg: 0 24px 60px rgba(7,15,34,0.40);
+  --glow-blue: 0 8px 30px rgba(20,25,224,0.35);  /* accent CTA glow */
+}
+
+/* ============================================================
+   Semantic type roles
+   Display = light/regular weight, tight tracking; accent word in
+   bold blue is the recurring motif (apply .signal to that word).
+   ============================================================ */
+
+.ls-eyebrow {
+  font-family: var(--font-sans);
+  font-weight: var(--w-medium);
+  font-size: var(--text-sm);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--fg1);
+}
+
+.ls-display {
+  font-family: var(--font-sans);
+  font-weight: var(--w-light);
+  font-size: var(--text-5xl);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  color: var(--fg1);
+  text-wrap: balance;
+}
+
+h1, .ls-h1 {
+  font-family: var(--font-sans);
+  font-weight: var(--w-light);
+  font-size: var(--text-4xl);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  color: var(--fg1);
+}
+
+h2, .ls-h2 {
+  font-family: var(--font-sans);
+  font-weight: var(--w-regular);
+  font-size: var(--text-2xl);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  color: var(--fg1);
+}
+
+h3, .ls-h3 {
+  font-family: var(--font-sans);
+  font-weight: var(--w-semibold);
+  font-size: var(--text-xl);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--fg1);
+}
+
+p, .ls-body {
+  font-family: var(--font-sans);
+  font-weight: var(--w-regular);
+  font-size: var(--text-md);
+  line-height: 1.55;
+  color: var(--fg2);
+}
+
+.ls-lead {
+  font-size: var(--text-lg);
+  font-weight: var(--w-regular);
+  line-height: 1.5;
+  color: var(--fg2);
+}
+
+.ls-small, small {
+  font-size: var(--text-sm);
+  color: var(--fg3);
+}
+
+.ls-stat {
+  font-family: var(--font-sans);
+  font-weight: var(--w-bold);
+  font-size: var(--text-3xl);
+  letter-spacing: -0.02em;
+  color: var(--fg1);
+  line-height: 1;
+}
+.ls-stat-label {
+  font-weight: var(--w-semibold);
+  font-size: var(--text-base);
+  color: var(--fg1);
+}
+
+/* The signature accent word: bold electric blue */
+.signal {
+  color: var(--accent-2);
+  font-weight: var(--w-bold);
+}
+
+/* The "/" mark used as an inline accent before a word/line.
+   NOTE: only for non-brand-name words (e.g. /ruido, / Estrategia).
+   In the brand name "/lowsignal" the slash MUST match the wordmark
+   color — never a blue slash next to a differently-colored name. */
+.slash {
+  color: var(--accent-2);
+  font-weight: var(--w-bold);
+  font-style: italic;
+  margin-right: 0.12em;
+}
+</style>
+<style>html{scroll-behavior:smooth;} html,body{margin:0;background:#05091A;font-family:'Be Vietnam Pro',sans-serif;-webkit-font-smoothing:antialiased;} a{color:inherit;text-decoration:none;} a:hover{color:#8AA4FF;}details summary::-webkit-details-marker{display:none;}</style><style>*{box-sizing:border-box}#cap-dropdown[hidden]{display:none!important}#cap-dropdown a{opacity:1!important}#cap-dropdown a:hover{color:#8AA4FF!important;transform:none!important}img{max-width:100%}.edu-hover-1:hover,.edu-hover-1:focus-visible{opacity:1!important;color:#8AA4FF!important;transform:translateX(6px)!important;}.edu-hover-2:hover,.edu-hover-2:focus-visible{opacity:1!important;color:#8AA4FF!important;transform:translateX(6px)!important;}.edu-hover-3:hover,.edu-hover-3:focus-visible{opacity:1!important;color:#8AA4FF!important;transform:translateX(6px)!important;}.edu-hover-4:hover,.edu-hover-4:focus-visible{opacity:1!important;color:#8AA4FF!important;transform:translateX(6px)!important;}.edu-hover-5:hover,.edu-hover-5:focus-visible{opacity:1!important;color:#8AA4FF!important;transform:translateX(6px)!important;}.edu-hover-6:hover,.edu-hover-6:focus-visible{opacity:1!important;color:#8AA4FF!important;transform:translateX(6px)!important;}.edu-hover-7:hover,.edu-hover-7:focus-visible{opacity:1!important;color:#8AA4FF!important;transform:translateX(6px)!important;}.edu-hover-8:hover,.edu-hover-8:focus-visible{color:#8AA4FF!important;}.edu-hover-9:hover,.edu-hover-9:focus-visible{color:#8AA4FF!important;}.edu-hover-10:hover,.edu-hover-10:focus-visible{border-color:#FFFFFF!important;color:#FFFFFF!important;}.edu-hover-11:hover,.edu-hover-11:focus-visible{background:#DDE3FF!important;color:#05091A!important;}.edu-hover-12:hover,.edu-hover-12:focus-visible{border-color:#FFFFFF!important;color:#FFFFFF!important;}.edu-hover-13:hover,.edu-hover-13:focus-visible{background:#144AE0!important;color:#FFFFFF!important;}@media(max-width:760px){body{overflow-x:hidden}section div[style*="grid-template-columns"]{grid-template-columns:1fr!important}div[style*="grid-template-columns:1fr auto 1fr"]{display:flex!important;flex-wrap:wrap;gap:18px}nav{justify-content:flex-start!important}#cap-dropdown>div{position:relative!important;flex-wrap:wrap;gap:24px!important}section[data-screen-label="01 Intro"] div[style*="aspect-ratio"]{aspect-ratio:4/3!important}}</style></head><body>
+
+<div data-screen-label="Education" style="font-family:'Be Vietnam Pro',sans-serif;color:#FFFFFF;background:#05091A;">
+
+  <div style="position:relative;z-index:20;">
+  <header style="position:sticky;top:0;z-index:30;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:24px;padding:22px clamp(24px,6vw,112px);background:#05091A;">
+    <img src="/assets/logo-lowsignal-white.png" style="height:24px;width:auto;">
+    <nav style="display:flex;gap:clamp(14px,2.2vw,40px);font-size:clamp(14px,1.1vw,16px);flex-wrap:wrap;justify-content:center;color:#FFFFFF;"><a href="/casos" style="transition:filter .25s ease, opacity .25s ease;">Work</a><a href="#cap-dropdown" style="transition:filter .25s ease, opacity .25s ease;">Capabilities</a><a href="/nosotros" style="transition:filter .25s ease, opacity .25s ease;">About</a><a href="/recursos/insights" style="transition:filter .25s ease, opacity .25s ease;">Insights</a><a href="/contacto" style="transition:filter .25s ease, opacity .25s ease;">Contact</a></nav>
+    <a href="https://calendly.com/felipe-lowsignal/30min" style="justify-self:end;display:flex;align-items:center;gap:12px;font-size:16px;color:#FFFFFF;white-space:nowrap;">Habla con un founder <span style="flex:none;width:26px;height:26px;border-radius:50%;background:#FFFFFF;display:flex;align-items:center;justify-content:center;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#1419E0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"></path><path d="M8 7h9v9"></path></svg></span></a>
+  </header>
+  <div id="cap-dropdown" hidden><div style="position:absolute;left:0;right:0;top:100%;padding:clamp(32px,3vw,48px) clamp(24px,6vw,112px) clamp(40px,4vw,64px);background:rgba(5,9,26,.96);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.08);display:flex;gap:clamp(40px,6vw,110px);"><div style="display:flex;flex-direction:column;gap:14px;"><div style="font-size:12px;font-weight:500;letter-spacing:.2em;color:rgba(221,227,255,.6);margin-bottom:2px;">WHAT WE DO</div><a href="/capabilities/strategy-growth" style="display:inline-flex;align-items:center;gap:10px;font-size:16px;color:#FFFFFF;white-space:nowrap;opacity:.75;transition:opacity .2s ease, transform .2s ease, color .2s ease;" class="edu-hover-1">Strategy &amp; Growth</a><a href="/capabilities/marketing-performance" style="display:inline-flex;align-items:center;gap:10px;font-size:16px;color:#FFFFFF;white-space:nowrap;opacity:.75;transition:opacity .2s ease, transform .2s ease, color .2s ease;" class="edu-hover-2">Marketing &amp; Performance</a><a href="/soluciones/low-web" style="display:inline-flex;align-items:center;gap:10px;font-size:16px;color:#FFFFFF;white-space:nowrap;opacity:.75;transition:opacity .2s ease, transform .2s ease, color .2s ease;" class="edu-hover-3">Digital Experiences</a><a href="/soluciones/low-apps" style="display:inline-flex;align-items:center;gap:10px;font-size:16px;color:#FFFFFF;white-space:nowrap;opacity:.75;transition:opacity .2s ease, transform .2s ease, color .2s ease;" class="edu-hover-4">Technology &amp; AI</a></div><div style="display:flex;flex-direction:column;gap:14px;"><div style="font-size:12px;font-weight:500;letter-spacing:.2em;color:rgba(221,227,255,.6);margin-bottom:2px;">INDUSTRIES</div><a href="/industries/education" style="display:inline-flex;align-items:center;gap:10px;font-size:16px;color:#FFFFFF;white-space:nowrap;opacity:.75;transition:opacity .2s ease, transform .2s ease, color .2s ease;" class="edu-hover-5">Education — Low Campus</a><a href="/soluciones/low-pipeline" style="display:inline-flex;align-items:center;gap:10px;font-size:16px;color:#FFFFFF;white-space:nowrap;opacity:.75;transition:opacity .2s ease, transform .2s ease, color .2s ease;" class="edu-hover-6">B2B — Low Pipeline</a><a href="/soluciones/low-commerce" style="display:inline-flex;align-items:center;gap:10px;font-size:16px;color:#FFFFFF;white-space:nowrap;opacity:.75;transition:opacity .2s ease, transform .2s ease, color .2s ease;" class="edu-hover-7">B2C — Low Commerce</a></div></div></div>
+  
+  </div>
+
+  <section data-screen-label="01 Intro" style="padding:clamp(70px,8vw,130px) clamp(24px,6vw,112px) 0;">
+    <div style="font-size:13px;font-weight:500;letter-spacing:.22em;color:#C9CFE3;">INDUSTRY: EDUCATION</div>
+    <div style="margin-top:28px;display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap;">
+      <h1 style="margin:0;flex:1 1 620px;max-width:1050px;font-size:clamp(32px,3.4vw,58px);line-height:1.08;font-weight:400;letter-spacing:-.04em;color:#FFFFFF;text-wrap:pretty;">Comunicación educativa que se gana la confianza de las familias.</h1>
+      <p style="margin:0;flex:0 1 440px;font-size:16px;line-height:1.65;font-weight:300;color:#C9CFE3;">lowsignal for Education acompaña a colegios, redes educativas y fundaciones que necesitan mostrar su proyecto con claridad. Ayudamos a convertir lo que pasa dentro de la sala en una presencia digital que atrae familias, fortalece comunidad y sostiene la admisión.</p>
+    </div>
+    <div style="position:relative;margin-top:clamp(40px,5vw,70px);aspect-ratio:24/9;border-radius:22px;overflow:hidden;">
+      <img src="/assets/sanjorge-ninos.png" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 35%;">
+      <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,9,26,0) 55%,rgba(5,9,26,.35) 100%);"></div>
+    </div>
+  </section>
+
+  <section data-screen-label="02 Enfoque" style="padding:clamp(80px,8vw,140px) clamp(24px,6vw,112px);">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:clamp(40px,6vw,120px);">
+      <div>
+        <h2 style="margin:0;font-size:clamp(26px,2.4vw,40px);line-height:1.12;font-weight:400;letter-spacing:-.03em;color:#FFFFFF;">La decisión empieza mucho antes de la postulación.</h2>
+        <p style="margin:22px 0 0;max-width:560px;font-size:16px;line-height:1.65;font-weight:300;color:#C9CFE3;">Una familia te descubre, te busca, te compara y vuelve a mirar. Tu web, tus redes, tus fotos y tu tono ya están comunicando quién eres. Cuando esa presencia es clara y coherente, genera lo más importante en educación: confianza.</p>
+      </div>
+      <div>
+        <div style="padding-bottom:clamp(36px,4vw,64px);"><h3 style="margin:0;font-size:clamp(22px,1.8vw,30px);line-height:1.25;font-weight:400;letter-spacing:-.02em;color:#FFFFFF;">Tu colegio ya está siendo evaluado antes de la primera visita.</h3><p style="margin:14px 0 0;font-size:16px;line-height:1.65;font-weight:300;color:#C9CFE3;">Las familias revisan redes y web antes de llamar. Si no encuentran información clara o una comunidad viva, siguen buscando. La primera impresión ocurre en el celular, no en el hall de entrada.</p></div>
+        <div style="padding-bottom:clamp(36px,4vw,64px);"><h3 style="margin:0;font-size:clamp(22px,1.8vw,30px);line-height:1.25;font-weight:400;letter-spacing:-.02em;color:#FFFFFF;">En admisión, los detalles son los que deciden.</h3><p style="margin:14px 0 0;font-size:16px;line-height:1.65;font-weight:300;color:#C9CFE3;">Un formulario que nadie responde, una web que no carga en el celular o un calendario desactualizado son postulaciones que se pierden. No son detalles menores: son parte del proceso.</p></div>
+        <div style="padding-bottom:clamp(36px,4vw,64px);"><h3 style="margin:0;font-size:clamp(22px,1.8vw,30px);line-height:1.25;font-weight:400;letter-spacing:-.02em;color:#FFFFFF;">Tu identidad es tu diferencia. Que se note.</h3><p style="margin:14px 0 0;font-size:16px;line-height:1.65;font-weight:300;color:#C9CFE3;">Fotos de banco, mensajes genéricos y la misma plantilla que usan todos hacen que cualquier colegio se vea igual. En educación, verse distinto es una ventaja competitiva.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section data-screen-label="03 Imágenes" style="padding:0 clamp(24px,6vw,112px) clamp(80px,8vw,140px);">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:28px;">
+      <div><div style="position:relative;aspect-ratio:3/2;border-radius:22px;overflow:hidden;"><img src="/assets/comunidad-rech.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%;"></div><h3 style="margin:28px 0 0;max-width:620px;font-size:clamp(22px,1.8vw,30px);line-height:1.25;font-weight:400;letter-spacing:-.02em;color:#FFFFFF;">Una buena comunicación educativa parte por la comunidad.</h3><p style="margin:14px 0 0;font-size:16px;line-height:1.65;font-weight:300;color:#C9CFE3;max-width:620px;">No partimos con un calendario de posts. Partimos por entender tu proyecto educativo, a tus familias y lo que hace única a tu comunidad. La estrategia sale de ahí y el contenido sale de la estrategia.</p></div>
+      <div><div style="position:relative;aspect-ratio:3/2;border-radius:22px;overflow:hidden;"><img src="/assets/lanzamiento-web_fcct.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left top;"><div style="position:absolute;inset:0;background:linear-gradient(110deg,rgba(11,17,96,.35) 0%,rgba(20,25,224,.15) 100%);"></div></div><h3 style="margin:28px 0 0;max-width:620px;font-size:clamp(22px,1.8vw,30px);line-height:1.25;font-weight:400;letter-spacing:-.02em;color:#FFFFFF;">Cada institución es distinta. Su experiencia digital también.</h3><p style="margin:14px 0 0;font-size:16px;line-height:1.65;font-weight:300;color:#C9CFE3;max-width:620px;">No usamos plantillas. Diseñamos webs, campañas y contenido a partir de la identidad de cada colegio, red o fundación, para que se reconozca en cada pieza.</p></div>
+    </div>
+  </section>
+
+  <section data-screen-label="04 Servicios" style="padding:clamp(40px,4vw,70px) clamp(24px,6vw,112px) clamp(80px,8vw,140px);">
+    <div style="font-size:13px;font-weight:500;letter-spacing:.2em;color:#C9CFE3;">NUESTROS SERVICIOS</div>
+    <div style="margin-top:clamp(56px,7vw,110px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(40px,5vw,80px);">
+      <div><div style="font-size:17px;font-weight:500;color:#FFFFFF;">Social media y contenido</div><p style="margin:14px 0 0;max-width:460px;font-size:16px;line-height:1.6;font-weight:300;color:#C9CFE3;">Jornadas de grabación, reels, posts y stories que muestran la vida real del colegio y mantienen activa a la comunidad.</p></div>
+      <div><div style="font-size:17px;font-weight:500;color:#FFFFFF;">Campañas de admisión</div><p style="margin:14px 0 0;max-width:460px;font-size:16px;line-height:1.6;font-weight:300;color:#C9CFE3;">Campañas en Meta y Google para llegar a familias interesadas en el momento en que están comparando opciones.</p></div>
+      <div><div style="font-size:17px;font-weight:500;color:#FFFFFF;">Web institucional</div><p style="margin:14px 0 0;max-width:460px;font-size:16px;line-height:1.6;font-weight:300;color:#C9CFE3;">Sitios rápidos y claros, con información de admisión, noticias y puntos de contacto que sí se responden.</p></div>
+    </div>
+  </section>
+
+  <section data-screen-label="05 Clientes" style="padding:0 clamp(24px,6vw,112px) clamp(80px,8vw,140px);">
+    <h2 style="margin:0;font-size:clamp(22px,1.8vw,30px);font-weight:400;letter-spacing:-.02em;color:#FFFFFF;">Instituciones que confían en nosotros</h2>
+    <div style="margin-top:40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px;">
+      <a href="/casos" style="display:block;color:#FFFFFF;" class="edu-hover-8"><div style="position:relative;aspect-ratio:7/5;border-radius:22px;overflow:hidden;"><img src="/assets/crecer-ninos.png" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%;"><div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,9,26,0) 45%,rgba(5,9,26,.75) 100%);"></div><img src="/assets/crecer-primerolee-white.png" style="position:absolute;left:28px;bottom:26px;height:36px;width:auto;"></div><div style="margin-top:22px;font-size:clamp(19px,1.5vw,24px);letter-spacing:-.02em;">Fundación Crecer con Todos</div><p style="margin:10px 0 0;max-width:560px;font-size:16px;line-height:1.6;font-weight:300;color:#C9CFE3;">Una nueva web que ordena la historia de la fundación y hace visible el impacto de +80.000 niños y niñas.</p></a>
+      <a href="/casos" style="display:block;color:#FFFFFF;" class="edu-hover-9"><div style="position:relative;aspect-ratio:7/5;border-radius:22px;overflow:hidden;"><img src="/assets/comunidad-rech.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 35%;"><div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,9,26,0) 45%,rgba(5,9,26,.75) 100%);"></div><img src="/assets/rech-logo-full-white-trim.png" style="position:absolute;left:28px;bottom:26px;height:46px;width:auto;"></div><div style="margin-top:22px;font-size:clamp(19px,1.5vw,24px);letter-spacing:-.02em;">Red Educacional Camilo Henríquez</div><p style="margin:10px 0 0;max-width:560px;font-size:16px;line-height:1.6;font-weight:300;color:#C9CFE3;">Comunicación coordinada para la red y sus colegios, con contenido, campañas y admisión en un solo sistema.</p></a>
+    </div>
+  </section>
+
+  <section data-screen-label="06 Para quién" style="padding:0 clamp(24px,6vw,112px) clamp(80px,8vw,140px);">
+    <div style="position:relative;min-height:clamp(420px,42vw,620px);border-radius:22px;overflow:hidden;background:#05091A;">
+      <div style="position:absolute;inset:0;background:linear-gradient(90deg,#8AA4FF 0%,#4A63D8 22%,#1419E0 40%,#0B1160 62%,#05091A 85%);"></div>
+      <div style="position:absolute;left:28%;top:-20%;width:46%;height:140%;border-radius:50%;background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.55) 0%,rgba(201,212,255,0) 35%),radial-gradient(circle at 50% 50%,rgba(91,123,240,.6) 0%,rgba(20,25,224,0) 70%);filter:blur(30px);"></div>
+      <div style="position:absolute;left:50%;right:clamp(28px,5vw,80px);bottom:clamp(40px,5vw,80px);">
+        <h2 style="margin:0;font-size:clamp(26px,2.4vw,40px);line-height:1.12;font-weight:400;letter-spacing:-.03em;color:#FFFFFF;">Para directores, equipos de admisión y fundaciones</h2>
+        <div style="margin-top:28px;font-size:16px;font-weight:500;color:#FFFFFF;">Un proceso de admisión que se nota</div>
+        <p style="margin:12px 0 0;max-width:560px;font-size:16px;line-height:1.6;font-weight:300;color:#DDE3FF;">Más familias no llegan porque el colegio cambió. Llegan porque por fin entienden lo que el colegio es. Ese es un desafío de comunicación, y es uno que ya hemos resuelto.</p>
+      </div>
+    </div>
+  </section>
+
+  <section data-screen-label="07 Planes" id="planes" style="padding:0 clamp(24px,6vw,112px) clamp(80px,8vw,140px);">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;">
+      <div>
+        <div style="font-size:13px;font-weight:500;letter-spacing:.2em;color:#C9CFE3;">PLANES</div>
+        <h2 style="margin:20px 0 0;font-size:clamp(26px,2.4vw,40px);line-height:1.1;font-weight:400;letter-spacing:-.03em;color:#FFFFFF;">Planes lowsignal for Education<br><span style="color:#6B7390;">Desde 6 UF + IVA al mes</span></h2>
+      </div>
+      <p style="margin:0;max-width:420px;font-size:15px;line-height:1.6;font-weight:300;color:#C9CFE3;">Elige el plan según la etapa de tu institución. Puedes subir o ajustar el alcance cuando lo necesites.</p>
+    </div>
+    <div style="margin-top:clamp(40px,5vw,70px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px;align-items:stretch;">
+      <div style="position:relative;display:flex;flex-direction:column;padding:34px 30px 32px;border-radius:22px;overflow:hidden;background:#0B1230;border:1px solid rgba(255,255,255,.12);">
+        
+        <div style="font-size:24px;letter-spacing:-.02em;color:#FFFFFF;">Presence</div>
+        <p style="margin:10px 0 0;max-width:300px;font-size:15px;line-height:1.55;font-weight:300;color:#C9CFE3;">Para ordenar la comunicación y mantener una presencia activa.</p>
+        <div style="margin-top:30px;display:flex;align-items:baseline;gap:10px;"><span style="font-size:54px;line-height:1;font-weight:500;letter-spacing:-.04em;color:#FFFFFF;">6 UF</span><span style="font-size:14px;color:#C9CFE3;">+ IVA / mes</span></div>
+        <a href="/contacto" style="margin-top:26px;display:block;padding:14px 20px;border-radius:999px;text-align:center;font-size:15px;font-weight:500;border:1px solid rgba(255,255,255,.3);color:#FFFFFF;" class="edu-hover-10">Conversemos</a>
+        <div style="margin-top:28px;padding-top:24px;border-top:1px solid rgba(255,255,255,.12);display:flex;flex-direction:column;gap:12px;"><div style="display:flex;gap:12px;font-size:15px;line-height:1.45;font-weight:300;color:#C9CFE3;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:3px;"><path d="M5 12.5l4.5 4.5L19 7"></path></svg><span>3 jornadas de contenido al año</span></div><div style="display:flex;gap:12px;font-size:15px;line-height:1.45;font-weight:300;color:#C9CFE3;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:3px;"><path d="M5 12.5l4.5 4.5L19 7"></path></svg><span>1 reel mensual</span></div><div style="display:flex;gap:12px;font-size:15px;line-height:1.45;font-weight:300;color:#C9CFE3;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:3px;"><path d="M5 12.5l4.5 4.5L19 7"></path></svg><span>4 posts o carruseles mensuales</span></div><div style="display:flex;gap:12px;font-size:15px;line-height:1.45;font-weight:300;color:#C9CFE3;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:3px;"><path d="M5 12.5l4.5 4.5L19 7"></path></svg><span>Hasta 4 stories mensuales</span></div><div style="display:flex;gap:12px;font-size:15px;line-height:1.45;font-weight:300;color:#C9CFE3;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:3px;"><path d="M5 12.5l4.5 4.5L19 7"></path></svg><span>Hasta 1 campaña activa</span></div><div style="display:flex;gap:12px;font-size:15px;line-height:1.45;font-weight:300;color:#C9CFE3;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:3px;"><path d="M5 12.5l4.5 4.5L19 7"></path></svg><span>Gestión de redes sociales</span></div><div style="display:flex;gap:12px;font-size:15px;line-height:1.45;font-weight:300;color:#C9CFE3;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:3px;"><path d="M5 12.5l4.5 4.5L19 7"></path></svg><span>Gestión de campañas Ads</span></div><div style="display:flex;gap:12px;font-size:15px;line-height:1.45;font-weight:300;color:#C9CFE3;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:3px;"><path d="M5 12.5l4.5 4.5L19 7"></path></svg><span>Planificación y reporte mensual</span></div></div>
+      </div>
+      <div style="position:relative;display:flex;flex-direction:column;padding:34px 30px 32px;border-radius:22px;overflow:hidden;background:#0B1230;border:1.5px solid #FFFFFF;">
+        <span style="align-self:flex-start;margin-bottom:16px;padding:6px 12px;border-radius:999px;background:#FFFFFF;font-size:11px;font-weight:600;letter-spacing:.14em;color:#05091A;">RECOMENDADO</span>
+        <div style="font-size:24px;letter-spacing:-.02em;color:#FFFFFF;">Growth</div>
+        <p style="margin:10px 0 0;max-width:300px;font-size:15px;line-height:1.55;font-weight:300;color:#C9CFE3;">Contenido y campañas conectados para generar interés y postulaciones.</p>
+        <div style="margin-top:30px;display:flex;align-items:baseline;gap:10px;"><span style="font-size:54px;line-height:1;font-weight:500;letter-spacing:-.04em;color:#FFFFFF;">11 UF</span><span style="font-size:14px;color:#C9CFE3;">+ IVA / mes</span></div>
+        <a href="/contacto" style="margin-top:26px;display:block;padding:14px 20px;border-radius:999px;text-align:center;font-size:15px;font-weight:500;background:#FFFFFF;color:#05091A;" class="edu-hover-11">Conversemos</a>
+        <div style="margin-top:28px;padding-top:24px;border-top:1px solid rgba(255,255,255,.12);display:flex;flex-direction:column;gap:12px;"><div style="font-size:14px;font-weight:500;color:#FFFFFF;">Todo lo de Presence, más ↴</div><div style="display:flex;gap:12px;font-size:15px;line-height:1.45;font-weight:300;color:#C9CFE3;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:3px;"><path d="M5 12.5l4.5 4.5L19 7"></path></svg><span>4 jornadas de contenido al año</span></div><div style="display:flex;gap:12px;font-size:15px;line-height:1.45;font-weight:300;color:#C9CFE3;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:3px;"><path d="M5 12.5l4.5 4.5L19 7"></path></svg><span>4 reels mensuales</span></div><div style="display:flex;gap:12px;font-size:15px;line-height:1.45;font-weight:300;color:#C9CFE3;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:3px;"><path d="M5 12.5l4.5 4.5L19 7"></path></svg><span>6 posts o carruseles mensuales</span></div><div style="display:flex;gap:12px;font-size:15px;line-height:1.45;font-weight:300;color:#C9CFE3;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:3px;"><path d="M5 12.5l4.5 4.5L19 7"></path></svg><span>Hasta 8 stories mensuales</span></div><div style="display:flex;gap:12px;font-size:15px;line-height:1.45;font-weight:300;color:#C9CFE3;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:3px;"><path d="M5 12.5l4.5 4.5L19 7"></path></svg><span>Hasta 3 campañas activas</span></div><div style="display:flex;gap:12px;font-size:15px;line-height:1.45;font-weight:300;color:#C9CFE3;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:3px;"><path d="M5 12.5l4.5 4.5L19 7"></path></svg><span>Optimización continua de Ads</span></div><div style="display:flex;gap:12px;font-size:15px;line-height:1.45;font-weight:300;color:#C9CFE3;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:3px;"><path d="M5 12.5l4.5 4.5L19 7"></path></svg><span>Campañas especiales de admisión</span></div><div style="display:flex;gap:12px;font-size:15px;line-height:1.45;font-weight:300;color:#C9CFE3;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:3px;"><path d="M5 12.5l4.5 4.5L19 7"></path></svg><span>Insights mensuales</span></div></div>
+      </div>
+      <div style="position:relative;display:flex;flex-direction:column;padding:34px 30px 32px;border-radius:22px;overflow:hidden;background:#0B1230;border:1px solid rgba(255,255,255,.12);">
+        
+        <div style="font-size:24px;letter-spacing:-.02em;color:#FFFFFF;">Scale</div>
+        <p style="margin:10px 0 0;max-width:300px;font-size:15px;line-height:1.55;font-weight:300;color:#C9CFE3;">Más frecuencia, soporte prioritario y herramientas de automatización.</p>
+        <div style="margin-top:30px;display:flex;align-items:baseline;gap:10px;"><span style="font-size:54px;line-height:1;font-weight:500;letter-spacing:-.04em;color:#FFFFFF;">16 UF</span><span style="font-size:14px;color:#C9CFE3;">+ IVA / mes</span></div>
+        <a href="/contacto" style="margin-top:26px;display:block;padding:14px 20px;border-radius:999px;text-align:center;font-size:15px;font-weight:500;border:1px solid rgba(255,255,255,.3);color:#FFFFFF;" class="edu-hover-12">Conversemos</a>
+        <div style="margin-top:28px;padding-top:24px;border-top:1px solid rgba(255,255,255,.12);display:flex;flex-direction:column;gap:12px;"><div style="font-size:14px;font-weight:500;color:#FFFFFF;">Todo lo de Growth, más ↴</div><div style="display:flex;gap:12px;font-size:15px;line-height:1.45;font-weight:300;color:#C9CFE3;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:3px;"><path d="M5 12.5l4.5 4.5L19 7"></path></svg><span>5 jornadas de contenido al año</span></div><div style="display:flex;gap:12px;font-size:15px;line-height:1.45;font-weight:300;color:#C9CFE3;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:3px;"><path d="M5 12.5l4.5 4.5L19 7"></path></svg><span>6 reels mensuales</span></div><div style="display:flex;gap:12px;font-size:15px;line-height:1.45;font-weight:300;color:#C9CFE3;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:3px;"><path d="M5 12.5l4.5 4.5L19 7"></path></svg><span>8 posts o carruseles mensuales</span></div><div style="display:flex;gap:12px;font-size:15px;line-height:1.45;font-weight:300;color:#C9CFE3;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:3px;"><path d="M5 12.5l4.5 4.5L19 7"></path></svg><span>Hasta 12 stories mensuales</span></div><div style="display:flex;gap:12px;font-size:15px;line-height:1.45;font-weight:300;color:#C9CFE3;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:3px;"><path d="M5 12.5l4.5 4.5L19 7"></path></svg><span>Hasta 4 campañas activas</span></div><div style="display:flex;gap:12px;font-size:15px;line-height:1.45;font-weight:300;color:#C9CFE3;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:3px;"><path d="M5 12.5l4.5 4.5L19 7"></path></svg><span>Dashboard y revisión estratégica</span></div><div style="display:flex;gap:12px;font-size:15px;line-height:1.45;font-weight:300;color:#C9CFE3;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:3px;"><path d="M5 12.5l4.5 4.5L19 7"></path></svg><span>Soporte web prioritario</span></div><div style="display:flex;gap:12px;font-size:15px;line-height:1.45;font-weight:300;color:#C9CFE3;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:3px;"><path d="M5 12.5l4.5 4.5L19 7"></path></svg><span>Automatizaciones y seguimiento</span></div></div>
+      </div>
+    </div>
+    <p style="margin:26px 0 0;font-size:13px;line-height:1.6;font-weight:300;color:#6B7390;">Valores mensuales en UF + IVA. La inversión publicitaria en Meta, Google u otras plataformas no está incluida y se define según los objetivos de cada campaña.</p>
+  </section>
+
+  
+
+  <section data-screen-label="09 FAQs" style="padding:0 clamp(24px,6vw,112px) clamp(80px,8vw,140px);">
+    <h2 style="margin:0;font-size:clamp(28px,2.8vw,46px);font-weight:400;letter-spacing:-.035em;color:#FFFFFF;">Preguntas frecuentes</h2>
+    <div style="margin-top:clamp(36px,4vw,60px);max-width:980px;border-top:1px solid rgba(255,255,255,.14);">
+      <details style="border-bottom:1px solid rgba(255,255,255,.14);"><summary style="list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:28px 0;font-size:clamp(17px,1.3vw,20px);color:#FFFFFF;">¿Trabajan solo con colegios particulares?<svg width="14" height="14" viewBox="0 0 24 24" fill="#FFFFFF" style="flex:none;"><path d="M4 8h16l-8 9z"></path></svg></summary><p style="margin:0;padding:0 0 28px;max-width:860px;font-size:16px;line-height:1.65;font-weight:300;color:#C9CFE3;">No. Trabajamos con colegios particulares, subvencionados, redes educativas y fundaciones. Ajustamos el alcance a la realidad de cada institución.</p></details>
+      <details style="border-bottom:1px solid rgba(255,255,255,.14);"><summary style="list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:28px 0;font-size:clamp(17px,1.3vw,20px);color:#FFFFFF;">¿Cuándo conviene partir con una campaña de admisión?<svg width="14" height="14" viewBox="0 0 24 24" fill="#FFFFFF" style="flex:none;"><path d="M4 8h16l-8 9z"></path></svg></summary><p style="margin:0;padding:0 0 28px;max-width:860px;font-size:16px;line-height:1.65;font-weight:300;color:#C9CFE3;">Idealmente dos o tres meses antes del período de postulación. Así hay tiempo para preparar contenido, ordenar la web y llegar a las familias cuando están comparando opciones.</p></details>
+      <details style="border-bottom:1px solid rgba(255,255,255,.14);"><summary style="list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:28px 0;font-size:clamp(17px,1.3vw,20px);color:#FFFFFF;">¿Quién produce el contenido?<svg width="14" height="14" viewBox="0 0 24 24" fill="#FFFFFF" style="flex:none;"><path d="M4 8h16l-8 9z"></path></svg></summary><p style="margin:0;padding:0 0 28px;max-width:860px;font-size:16px;line-height:1.65;font-weight:300;color:#C9CFE3;">Nuestro equipo. Agendamos jornadas de grabación en el colegio y nos encargamos de la edición, el diseño y la publicación. Tu equipo solo valida.</p></details>
+      <details style="border-bottom:1px solid rgba(255,255,255,.14);"><summary style="list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:28px 0;font-size:clamp(17px,1.3vw,20px);color:#FFFFFF;">¿Tengo que contratar la web para trabajar con ustedes?<svg width="14" height="14" viewBox="0 0 24 24" fill="#FFFFFF" style="flex:none;"><path d="M4 8h16l-8 9z"></path></svg></summary><p style="margin:0;padding:0 0 28px;max-width:860px;font-size:16px;line-height:1.65;font-weight:300;color:#C9CFE3;">No. Puedes partir solo con redes y campañas. Si más adelante necesitas una web nueva, se suma como proyecto aparte o dentro de tu plan.</p></details>
+    </div>
+  </section>
+
+  <section data-screen-label="CTA" style="background:#05091A;padding:clamp(100px,10vw,170px) clamp(24px,6vw,112px);text-align:center;">
+    <h2 style="margin:0 auto;max-width:1100px;font-size:clamp(28px,2.8vw,46px);line-height:1.12;font-weight:400;letter-spacing:-.035em;color:#FFFFFF;">Casi siempre, la respuesta correcta es un sistema.</h2>
+    <a href="/contacto" style="display:inline-block;margin-top:40px;padding:15px 28px;border-radius:999px;background:#1419E0;color:#FFFFFF;font-size:16px;font-weight:500;" class="edu-hover-13">Conversemos</a>
+  </section>
+
+  <footer id="contact" data-screen-label="08 Footer" style="background:#05091A;padding:clamp(100px,10vw,160px) clamp(24px,6vw,112px) 36px;color:#FFFFFF;">
+    <div style="display:flex;flex-wrap:wrap;gap:56px 40px;align-items:flex-start;">
+      <div style="flex:1 1 170px;min-width:0;"><div style="font-size:12px;font-weight:500;letter-spacing:.16em;color:rgba(201,207,227,.55);">COMPANY</div><div style="margin-top:28px;display:flex;flex-direction:column;gap:clamp(16px,1.8vw,24px);font-size:clamp(17px,1.25vw,20px);line-height:1.25;color:#FFFFFF;"><a href="/casos">Work</a><a href="/nosotros">About</a><a href="/contacto">Contact</a></div></div>
+      <div style="flex:1 1 170px;min-width:0;"><div style="font-size:12px;font-weight:500;letter-spacing:.16em;color:rgba(201,207,227,.55);">CAPABILITIES</div><div style="margin-top:28px;display:flex;flex-direction:column;gap:clamp(16px,1.8vw,24px);font-size:clamp(17px,1.25vw,20px);line-height:1.25;color:#FFFFFF;"><a href="/capabilities/strategy-growth">Strategy &amp; Growth</a><a href="/capabilities/marketing-performance">Marketing &amp; Performance</a><a href="/soluciones/low-web">Digital Experiences</a><a href="/soluciones/low-apps">Technology &amp; AI</a></div></div>
+      <div style="flex:1 1 170px;min-width:0;"><div style="font-size:12px;font-weight:500;letter-spacing:.16em;color:rgba(201,207,227,.55);">INDUSTRIES</div><div style="margin-top:28px;display:flex;flex-direction:column;gap:clamp(16px,1.8vw,24px);font-size:clamp(17px,1.25vw,20px);line-height:1.25;color:#FFFFFF;"><a href="/industries/education">Education</a><a href="/industrias/b2b">B2B</a><a href="/industrias/marcas-b2c">B2C</a></div></div>
+      <div style="flex:1 1 170px;min-width:0;"><div style="font-size:12px;font-weight:500;letter-spacing:.16em;color:rgba(201,207,227,.55);">NEWS</div><div style="margin-top:28px;display:flex;flex-direction:column;gap:clamp(16px,1.8vw,24px);font-size:clamp(17px,1.25vw,20px);line-height:1.25;color:#FFFFFF;"><a href="/recursos/insights">Insights</a><a href="/recursos/insiders">Insiders</a></div></div>
+      <div style="flex:1.6 1 300px;min-width:0;">
+        <a href="mailto:contacto@lowsignal.cl" style="display:inline-flex;align-items:center;gap:10px;font-size:clamp(18px,1.4vw,22px);text-decoration:underline;text-underline-offset:5px;"><span style="text-decoration:none;">↳</span>contacto@lowsignal.cl</a>
+        <p style="margin:clamp(48px,5vw,80px) 0 0;font-size:clamp(18px,1.4vw,22px);line-height:1.35;font-weight:300;color:rgba(201,207,227,.6);">Desde Santiago, Chile.<br>Creciendo con empresas de todo el país.</p>
+        <div style="margin-top:34px;display:flex;flex-wrap:wrap;gap:14px;font-size:clamp(18px,1.4vw,22px);"><a href="https://cl.linkedin.com/company/lowsignalagency">LinkedIn</a><span style="color:rgba(201,207,227,.6);">/</span><a href="https://instagram.com/lowsignalagency">Instagram</a></div>
+      </div>
+    </div>
+    <div style="margin-top:clamp(100px,14vw,240px);display:flex;align-items:center;gap:clamp(28px,4vw,72px);flex-wrap:wrap;">
+      <img src="/assets/logo-lowsignal-white.png" style="height:clamp(44px,7vw,128px);width:auto;max-width:100%;">
+      <span style="width:2px;height:clamp(40px,6vw,110px);background:rgba(255,255,255,.3);"></span>
+      <span style="font-size:clamp(24px,4vw,60px);font-weight:400">Education</span>
+    </div>
+    <div style="margin-top:36px;font-size:12px;letter-spacing:.14em;color:rgba(201,207,227,.6);">© LOWSIGNAL, 2026</div>
+  </footer>
+</div>
+
+
+
+
+
+<script>(()=>{const a=document.querySelector('nav a[href="#cap-dropdown"]'),m=document.getElementById('cap-dropdown');if(a&&m){const p=m.parentElement;a.addEventListener('mouseenter',()=>m.hidden=false);a.addEventListener('click',e=>{e.preventDefault();m.hidden=!m.hidden});p.addEventListener('mouseleave',()=>m.hidden=true);document.addEventListener('keydown',e=>{if(e.key==='Escape')m.hidden=true});}const logo=document.querySelector('img[src="/assets/logo-lowsignal-white.png"]');if(logo){const link=document.createElement('a');link.href='/';logo.replaceWith(link);link.append(logo);}})();</script></body></html>
