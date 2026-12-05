@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work | lowsignal</title><link rel="canonical" href="https://lowsignal.cl/work"><link rel="icon" href="/assets/profile.png"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@100;200;300;400;500;600;700;800;900&display=swap">
+<style>/* ============================================================
+   lowsignal — Colors & Type foundations
+   "Menos ruido, más señal." (Less noise, more signal)
+   Font: Be Vietnam Pro (Google Fonts — load tag below)
+   ============================================================ */
+
+/* Brand typeface — self-hosted Be Vietnam Pro (uploaded TTFs).
+   Full weight range 100–900 with matching italics. */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Uploaded font — self-hosted and reachable from this stylesheet.
+   NOTE: Fredoka One is a rounded display face and is NOT the documented
+   brand typeface (the brand board specifies Be Vietnam Pro). It is wired
+   here as an OPTIONAL display token (--font-display-alt) only; it is not
+   applied to any default type role. Confirm intent before using brand-wide. */
+
+
+:root {
+  /* Optional uploaded display face — NOT the brand default. */
+  --font-display-alt: 'Fredoka One', ui-rounded, system-ui, sans-serif;
+
+  /* ---------- Brand core ---------- */
+  --ls-blue:        #1419E0;  /* primary electric blue/indigo — the signal */
+  --ls-blue-bright: #144AE0;  /* secondary brighter blue — gradients, hovers */
+  --ls-navy:        #070F22;  /* deep navy — primary dark surface */
+  --ls-black:       #0A0A0A;  /* near-black — logo, max contrast */
+  --ls-white:       #F8F8F8;  /* off-white — primary light surface & ink on dark */
+
+  /* ---------- Blue scale (monochromatic ramp) ---------- */
+  --ls-blue-950: #060828;
+  --ls-blue-900: #0B1066;
+  --ls-blue-800: #0F139E;
+  --ls-blue-700: #1419E0;  /* = --ls-blue */
+  --ls-blue-600: #144AE0;  /* = --ls-blue-bright */
+  --ls-blue-400: #5B7BF0;
+  --ls-blue-200: #B7C4FA;
+  --ls-blue-50:  #EDF1FE;
+
+  /* ---------- Neutral scale ---------- */
+  --ls-ink:      #070F22;  /* darkest neutral / ink on light */
+  --ls-900:      #0E1730;
+  --ls-800:      #16203C;  /* raised surface on navy */
+  --ls-700:      #233056;
+  --ls-600:      #3A456A;
+  --ls-500:      #6B7390;  /* muted body text on dark */
+  --ls-400:      #8B92A8;  /* secondary text on dark */
+  --ls-300:      #C3C8D6;
+  --ls-200:      #E4E7EE;
+  --ls-100:      #F1F2F6;
+  --ls-50:       #F8F8F8;  /* = --ls-white */
+
+  /* ---------- Semantic surfaces & text ---------- */
+  --bg:          var(--ls-navy);   /* default brand surface is dark */
+  --bg-raised:   var(--ls-800);
+  --bg-light:    var(--ls-white);
+  --fg1:         var(--ls-white);  /* primary text on dark */
+  --fg2:         var(--ls-400);    /* secondary text on dark */
+  --fg3:         var(--ls-500);    /* muted/caption on dark */
+  --fg-ink:      var(--ls-ink);    /* primary text on light */
+  --fg-ink-2:    var(--ls-600);    /* secondary text on light */
+  --accent:      var(--ls-blue);
+  --accent-2:    var(--ls-blue-bright);
+  --border:      rgba(91,123,240,0.22);  /* hairline blue-tinted border on dark */
+  --border-soft: rgba(248,248,248,0.10);
+  --border-ink:  rgba(7,15,34,0.12);      /* border on light */
+
+  /* Signature radial corner glow (top-left), seen across brand collateral */
+  --bg-signal: radial-gradient(120% 90% at 0% 0%, #1B2BC9 0%, #0B1240 38%, var(--ls-navy) 72%);
+
+  /* ---------- Type family ---------- */
+  --font-sans: 'Be Vietnam Pro', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* ---------- Type scale (fluid-ready px) ---------- */
+  --text-xs:   12px;
+  --text-sm:   14px;
+  --text-base: 16px;
+  --text-md:   18px;
+  --text-lg:   22px;
+  --text-xl:   28px;
+  --text-2xl:  36px;
+  --text-3xl:  48px;
+  --text-4xl:  64px;
+  --text-5xl:  84px;
+
+  /* Weights */
+  --w-light:    300; /* @kind font */
+  --w-regular:  400; /* @kind font */
+  --w-medium:   500; /* @kind font */
+  --w-semibold: 600; /* @kind font */
+  --w-bold:     700; /* @kind font */
+
+  /* ---------- Spacing (8pt base) ---------- */
+  --sp-1: 4px;  --sp-2: 8px;  --sp-3: 12px; --sp-4: 16px;
+  --sp-5: 24px; --sp-6: 32px; --sp-7: 48px; --sp-8: 64px;
+  --sp-9: 96px; --sp-10: 128px;
+
+  /* ---------- Radii ---------- */
+  --r-sm:   6px;
+  --r-md:   10px;
+  --r-lg:   16px;
+  --r-xl:   24px;
+  --r-pill: 999px;   /* capsule buttons & tags — a signature shape */
+
+  /* ---------- Shadows / elevation (restrained) ---------- */
+  --shadow-sm: 0 1px 2px rgba(7,15,34,0.16);
+  --shadow-md: 0 8px 24px rgba(7,15,34,0.28);
+  --shadow-lg: 0 24px 60px rgba(7,15,34,0.40);
+  --glow-blue: 0 8px 30px rgba(20,25,224,0.35);  /* accent CTA glow */
+}
+
+/* ============================================================
+   Semantic type roles
+   Display = light/regular weight, tight tracking; accent word in
+   bold blue is the recurring motif (apply .signal to that word).
+   ============================================================ */
+
+.ls-eyebrow {
+  font-family: var(--font-sans);
+  font-weight: var(--w-medium);
+  font-size: var(--text-sm);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--fg1);
+}
+
+.ls-display {
+  font-family: var(--font-sans);
+  font-weight: var(--w-light);
+  font-size: var(--text-5xl);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  color: var(--fg1);
+  text-wrap: balance;
+}
+
+h1, .ls-h1 {
+  font-family: var(--font-sans);
+  font-weight: var(--w-light);
+  font-size: var(--text-4xl);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  color: var(--fg1);
+}
+
+h2, .ls-h2 {
+  font-family: var(--font-sans);
+  font-weight: var(--w-regular);
+  font-size: var(--text-2xl);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  color: var(--fg1);
+}
+
+h3, .ls-h3 {
+  font-family: var(--font-sans);
+  font-weight: var(--w-semibold);
+  font-size: var(--text-xl);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--fg1);
+}
+
+p, .ls-body {
+  font-family: var(--font-sans);
+  font-weight: var(--w-regular);
+  font-size: var(--text-md);
+  line-height: 1.55;
+  color: var(--fg2);
+}
+
+.ls-lead {
+  font-size: var(--text-lg);
+  font-weight: var(--w-regular);
+  line-height: 1.5;
+  color: var(--fg2);
+}
+
+.ls-small, small {
+  font-size: var(--text-sm);
+  color: var(--fg3);
+}
+
+.ls-stat {
+  font-family: var(--font-sans);
+  font-weight: var(--w-bold);
+  font-size: var(--text-3xl);
+  letter-spacing: -0.02em;
+  color: var(--fg1);
+  line-height: 1;
+}
+.ls-stat-label {
+  font-weight: var(--w-semibold);
+  font-size: var(--text-base);
+  color: var(--fg1);
+}
+
+/* The signature accent word: bold electric blue */
+.signal {
+  color: var(--accent-2);
+  font-weight: var(--w-bold);
+}
+
+/* The "/" mark used as an inline accent before a word/line.
+   NOTE: only for non-brand-name words (e.g. /ruido, / Estrategia).
+   In the brand name "/lowsignal" the slash MUST match the wordmark
+   color — never a blue slash next to a differently-colored name. */
+.slash {
+  color: var(--accent-2);
+  font-weight: var(--w-bold);
+  font-style: italic;
+  margin-right: 0.12em;
+}
+</style>
+<style>html{scroll-behavior:smooth;} html,body{margin:0;background:#05091A;font-family:'Be Vietnam Pro',sans-serif;-webkit-font-smoothing:antialiased;} a{color:inherit;text-decoration:none;} a:hover{color:#8AA4FF;}details summary::-webkit-details-marker{display:none;}</style><style>*{box-sizing:border-box}body{padding-top:var(--work-nav-height,70px)}#work-nav-shell{background:#05091A}#cap-dropdown[hidden],[data-case][hidden]{display:none!important}#cap-dropdown>div{justify-content:flex-start;text-align:left}#cap-dropdown a{opacity:1!important}#cap-dropdown a:hover{color:#8AA4FF!important;transform:none!important}img{max-width:100%}[data-filter][aria-pressed="true"],[data-filter]:hover{background:white!important;color:#05091A!important;border-color:white!important}[data-case]:hover>div:first-child>img:first-child{transform:scale(1.04)}.work-hover-1:hover,.work-hover-1:focus-visible{opacity:1!important;color:#8AA4FF!important;transform:translateX(6px)!important;}.work-hover-2:hover,.work-hover-2:focus-visible{opacity:1!important;color:#8AA4FF!important;transform:translateX(6px)!important;}.work-hover-3:hover,.work-hover-3:focus-visible{opacity:1!important;color:#8AA4FF!important;transform:translateX(6px)!important;}.work-hover-4:hover,.work-hover-4:focus-visible{opacity:1!important;color:#8AA4FF!important;transform:translateX(6px)!important;}.work-hover-5:hover,.work-hover-5:focus-visible{opacity:1!important;color:#8AA4FF!important;transform:translateX(6px)!important;}.work-hover-6:hover,.work-hover-6:focus-visible{opacity:1!important;color:#8AA4FF!important;transform:translateX(6px)!important;}.work-hover-7:hover,.work-hover-7:focus-visible{opacity:1!important;color:#8AA4FF!important;transform:translateX(6px)!important;}.work-hover-8:hover,.work-hover-8:focus-visible{color:#8AA4FF!important;}.work-hover-9:hover,.work-hover-9:focus-visible{color:#8AA4FF!important;}.work-hover-10:hover,.work-hover-10:focus-visible{color:#8AA4FF!important;}.work-hover-11:hover,.work-hover-11:focus-visible{color:#8AA4FF!important;}.work-hover-12:hover,.work-hover-12:focus-visible{color:#8AA4FF!important;}.work-hover-13:hover,.work-hover-13:focus-visible{color:#8AA4FF!important;}.work-hover-14:hover,.work-hover-14:focus-visible{color:#8AA4FF!important;}.work-hover-15:hover,.work-hover-15:focus-visible{color:#8AA4FF!important;}.work-hover-16:hover,.work-hover-16:focus-visible{background:#144AE0!important;color:#FFFFFF!important;}@media(max-width:800px){body{overflow-x:hidden}section div[style*="grid-template-columns"]{grid-template-columns:1fr!important}#work-nav-shell header{grid-template-columns:1fr auto!important;gap:12px!important;padding:16px 24px!important}#work-nav-shell nav{grid-column:1/-1;grid-row:2;justify-content:flex-start!important;gap:14px!important;font-size:13px!important}#work-nav-shell header>a:last-child{font-size:12px!important}#cap-dropdown>div{flex-wrap:wrap;gap:24px!important;max-height:70vh;overflow:auto}}</style></head><body>
+
+<div data-screen-label="Customer Stories" style="font-family:'Be Vietnam Pro',sans-serif;color:#FFFFFF;background:#05091A;">
+
+  <div id="work-nav-shell" style="position:fixed;top:0;left:0;right:0;z-index:90;">
+  <header style="position:relative;top:0;z-index:30;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:24px;padding:22px clamp(24px,6vw,112px);background:#05091A;">
+    <img src="/assets/logo-lowsignal-white.png" style="height:24px;width:auto;">
+    <nav style="display:flex;gap:clamp(14px,2.2vw,40px);font-size:clamp(14px,1.1vw,16px);flex-wrap:wrap;justify-content:center;color:#FFFFFF;"><a href="/work" style="transition:filter .25s ease, opacity .25s ease;">Work</a><a href="#cap-dropdown" style="transition:filter .25s ease, opacity .25s ease;">Capabilities</a><a href="/about" style="transition:filter .25s ease, opacity .25s ease;">About</a><a href="/recursos/insights" style="transition:filter .25s ease, opacity .25s ease;">Insights</a><a href="/contacto" style="transition:filter .25s ease, opacity .25s ease;">Contact</a></nav>
+    <a href="https://calendly.com/felipe-lowsignal/30min" style="justify-self:end;display:flex;align-items:center;gap:12px;font-size:16px;color:#FFFFFF;white-space:nowrap;">Habla con un founder <span style="flex:none;width:26px;height:26px;border-radius:50%;background:#FFFFFF;display:flex;align-items:center;justify-content:center;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#1419E0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"></path><path d="M8 7h9v9"></path></svg></span></a>
+  </header>
+  <div id="cap-dropdown" hidden><div style="position:absolute;left:0;right:0;top:100%;padding:clamp(32px,3vw,48px) clamp(24px,6vw,112px) clamp(40px,4vw,64px);background:rgba(5,9,26,.96);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.08);display:flex;gap:clamp(40px,6vw,110px);"><div style="display:flex;flex-direction:column;gap:14px;"><div style="font-size:12px;font-weight:500;letter-spacing:.2em;color:rgba(221,227,255,.6);margin-bottom:2px;">WHAT WE DO</div><a href="/capabilities/strategy-growth" style="display:inline-flex;align-items:center;gap:10px;font-size:16px;color:#FFFFFF;white-space:nowrap;opacity:.75;transition:opacity .2s ease, transform .2s ease, color .2s ease;" class="work-hover-1">Strategy &amp; Growth</a><a href="/capabilities/marketing-performance" style="display:inline-flex;align-items:center;gap:10px;font-size:16px;color:#FFFFFF;white-space:nowrap;opacity:.75;transition:opacity .2s ease, transform .2s ease, color .2s ease;" class="work-hover-2">Marketing &amp; Performance</a><a href="/soluciones/low-web" style="display:inline-flex;align-items:center;gap:10px;font-size:16px;color:#FFFFFF;white-space:nowrap;opacity:.75;transition:opacity .2s ease, transform .2s ease, color .2s ease;" class="work-hover-3">Digital Experiences</a><a href="/soluciones/low-apps" style="display:inline-flex;align-items:center;gap:10px;font-size:16px;color:#FFFFFF;white-space:nowrap;opacity:.75;transition:opacity .2s ease, transform .2s ease, color .2s ease;" class="work-hover-4">Technology &amp; AI</a></div><div style="display:flex;flex-direction:column;gap:14px;"><div style="font-size:12px;font-weight:500;letter-spacing:.2em;color:rgba(221,227,255,.6);margin-bottom:2px;">INDUSTRIES</div><a href="/industries/education" style="display:inline-flex;align-items:center;gap:10px;font-size:16px;color:#FFFFFF;white-space:nowrap;opacity:.75;transition:opacity .2s ease, transform .2s ease, color .2s ease;" class="work-hover-5">Education — Low Campus</a><a href="/industries/b2b" style="display:inline-flex;align-items:center;gap:10px;font-size:16px;color:#FFFFFF;white-space:nowrap;opacity:.75;transition:opacity .2s ease, transform .2s ease, color .2s ease;" class="work-hover-6">B2B — Low Pipeline</a><a href="/industries/b2c" style="display:inline-flex;align-items:center;gap:10px;font-size:16px;color:#FFFFFF;white-space:nowrap;opacity:.75;transition:opacity .2s ease, transform .2s ease, color .2s ease;" class="work-hover-7">B2C — Low Commerce</a></div></div></div>
+  
+  </div>
+
+  <section data-screen-label="01 Intro" style="padding:clamp(70px,8vw,130px) clamp(24px,6vw,112px) 0;">
+    <div style="font-size:13px;font-weight:500;letter-spacing:.22em;color:#C9CFE3;">CUSTOMER STORIES</div>
+    <div style="margin-top:28px;display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap;">
+      <h1 style="margin:0;flex:1 1 620px;max-width:1050px;font-size:clamp(32px,3.4vw,58px);line-height:1.08;font-weight:400;letter-spacing:-.04em;color:#FFFFFF;text-wrap:pretty;">Organizaciones que decidieron crecer en serio.</h1>
+      <p style="margin:0;flex:0 1 440px;font-size:16px;line-height:1.65;font-weight:300;color:#C9CFE3;">Colegios, fundaciones, empresas y marcas que confiaron en lowsignal para ordenar su comunicación, llegar a más personas y convertir su presencia digital en resultados.</p>
+    </div>
+    <div style="margin-top:clamp(40px,5vw,64px);display:flex;flex-wrap:wrap;gap:10px;"><button data-filter="all" aria-pressed="false" style="padding:10px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:transparent;color:#FFFFFF;font-family:inherit;font-size:14px;cursor:pointer;transition:all .2s ease;">Todas</button><button data-filter="edu" aria-pressed="false" style="padding:10px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:transparent;color:#FFFFFF;font-family:inherit;font-size:14px;cursor:pointer;transition:all .2s ease;">Educación</button><button data-filter="b2b" aria-pressed="false" style="padding:10px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:transparent;color:#FFFFFF;font-family:inherit;font-size:14px;cursor:pointer;transition:all .2s ease;">B2B</button><button data-filter="b2c" aria-pressed="false" style="padding:10px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:transparent;color:#FFFFFF;font-family:inherit;font-size:14px;cursor:pointer;transition:all .2s ease;">B2C</button></div>
+  </section>
+
+  <section data-screen-label="02 Casos" style="padding:clamp(36px,4vw,56px) clamp(24px,6vw,112px) clamp(80px,8vw,140px);">
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr));gap:clamp(40px,4vw,64px) 28px;">
+      <a href="/casos/fcct" data-case="edu" style="display:block;color:#FFFFFF;" class="work-hover-8">
+        <div style="position:relative;aspect-ratio:7/5;border-radius:22px;overflow:hidden;"><img src="/assets/impacto-principal.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%;transition:transform .6s cubic-bezier(.22,1,.36,1);"><div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,9,26,0) 45%,rgba(5,9,26,.78) 100%);"></div><img src="/assets/crecer-primerolee-white.png" style="position:absolute;left:26px;bottom:24px;height:36px;width:auto;max-width:60%;object-fit:contain;"><span style="position:absolute;right:20px;top:20px;padding:6px 12px;border-radius:999px;background:rgba(5,9,26,.55);backdrop-filter:blur(8px);font-size:12px;font-weight:500;letter-spacing:.12em;color:#FFFFFF;">EDUCACIÓN</span></div>
+        <div style="margin-top:22px;display:flex;justify-content:space-between;align-items:baseline;gap:16px;"><span style="font-size:clamp(19px,1.5vw,24px);letter-spacing:-.02em;">Fundación Crecer con Todos</span><span style="display:inline-flex;align-items:center;gap:6px;font-size:14px;white-space:nowrap;">Ver caso <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"></path><path d="M8 7h9v9"></path></svg></span></div>
+        <p style="margin:8px 0 0;max-width:560px;font-size:16px;line-height:1.55;font-weight:300;color:#C9CFE3;">Una misión que transforma. Una experiencia digital que la hace visible.</p>
+        <div style="margin-top:10px;font-size:13px;letter-spacing:.06em;color:#6B7390;">Web · Estrategia · Contenido</div>
+      </a>
+      <a href="/casos/rech" data-case="edu" style="display:block;color:#FFFFFF;" class="work-hover-9">
+        <div style="position:relative;aspect-ratio:7/5;border-radius:22px;overflow:hidden;"><img src="/assets/comunidad-rech.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 35%;transition:transform .6s cubic-bezier(.22,1,.36,1);"><div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,9,26,0) 45%,rgba(5,9,26,.78) 100%);"></div><img src="/assets/rech-logo-full-white-trim.png" style="position:absolute;left:26px;bottom:24px;height:46px;width:auto;max-width:60%;object-fit:contain;"><span style="position:absolute;right:20px;top:20px;padding:6px 12px;border-radius:999px;background:rgba(5,9,26,.55);backdrop-filter:blur(8px);font-size:12px;font-weight:500;letter-spacing:.12em;color:#FFFFFF;">EDUCACIÓN</span></div>
+        <div style="margin-top:22px;display:flex;justify-content:space-between;align-items:baseline;gap:16px;"><span style="font-size:clamp(19px,1.5vw,24px);letter-spacing:-.02em;">Red Educacional Camilo Henríquez</span><span style="display:inline-flex;align-items:center;gap:6px;font-size:14px;white-space:nowrap;">Ver caso <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"></path><path d="M8 7h9v9"></path></svg></span></div>
+        <p style="margin:8px 0 0;max-width:560px;font-size:16px;line-height:1.55;font-weight:300;color:#C9CFE3;">Una experiencia digital que conecta a toda una red educativa.</p>
+        <div style="margin-top:10px;font-size:13px;letter-spacing:.06em;color:#6B7390;">Social Media · Ads · Admisión</div>
+      </a>
+      <a href="/casos/san-jorge" data-case="edu" style="display:block;color:#FFFFFF;" class="work-hover-10">
+        <div style="position:relative;aspect-ratio:7/5;border-radius:22px;overflow:hidden;"><img src="/assets/sanjorge-ninos.png" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 35%;transition:transform .6s cubic-bezier(.22,1,.36,1);"><div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,9,26,0) 45%,rgba(5,9,26,.78) 100%);"></div><img src="/assets/csjo-white-trim.png" style="position:absolute;left:26px;bottom:24px;height:34px;width:auto;max-width:60%;object-fit:contain;"><span style="position:absolute;right:20px;top:20px;padding:6px 12px;border-radius:999px;background:rgba(5,9,26,.55);backdrop-filter:blur(8px);font-size:12px;font-weight:500;letter-spacing:.12em;color:#FFFFFF;">EDUCACIÓN</span></div>
+        <div style="margin-top:22px;display:flex;justify-content:space-between;align-items:baseline;gap:16px;"><span style="font-size:clamp(19px,1.5vw,24px);letter-spacing:-.02em;">Colegio San Jorge de Las Condes</span><span style="display:inline-flex;align-items:center;gap:6px;font-size:14px;white-space:nowrap;">Ver caso <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"></path><path d="M8 7h9v9"></path></svg></span></div>
+        <p style="margin:8px 0 0;max-width:560px;font-size:16px;line-height:1.55;font-weight:300;color:#C9CFE3;">Lo que pasa dentro importa. Una presencia digital para mostrarlo.</p>
+        <div style="margin-top:10px;font-size:13px;letter-spacing:.06em;color:#6B7390;">Web · Social Media</div>
+      </a>
+      <a href="/casos/salvador-dali" data-case="edu" style="display:block;color:#FFFFFF;" class="work-hover-11">
+        <div style="position:relative;aspect-ratio:7/5;border-radius:22px;overflow:hidden;"><img src="/assets/dali-patio-nueva.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%;transition:transform .6s cubic-bezier(.22,1,.36,1);"><div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,9,26,0) 45%,rgba(5,9,26,.78) 100%);"></div><img src="/assets/logo-dali-darkbg.png" style="position:absolute;left:26px;bottom:24px;height:46px;width:auto;max-width:60%;object-fit:contain;"><span style="position:absolute;right:20px;top:20px;padding:6px 12px;border-radius:999px;background:rgba(5,9,26,.55);backdrop-filter:blur(8px);font-size:12px;font-weight:500;letter-spacing:.12em;color:#FFFFFF;">EDUCACIÓN</span></div>
+        <div style="margin-top:22px;display:flex;justify-content:space-between;align-items:baseline;gap:16px;"><span style="font-size:clamp(19px,1.5vw,24px);letter-spacing:-.02em;">Colegio Salvador Dalí</span><span style="display:inline-flex;align-items:center;gap:6px;font-size:14px;white-space:nowrap;">Ver caso <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"></path><path d="M8 7h9v9"></path></svg></span></div>
+        <p style="margin:8px 0 0;max-width:560px;font-size:16px;line-height:1.55;font-weight:300;color:#C9CFE3;">La vida del colegio, más cerca de las familias.</p>
+        <div style="margin-top:10px;font-size:13px;letter-spacing:.06em;color:#6B7390;">Social Media · Contenido</div>
+      </a>
+      <a href="/casos/gets" data-case="b2b" style="display:block;color:#FFFFFF;" class="work-hover-12">
+        <div style="position:relative;aspect-ratio:7/5;border-radius:22px;overflow:hidden;"><img src="/assets/gets-ninos.png" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .6s cubic-bezier(.22,1,.36,1);"><div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,9,26,0) 45%,rgba(5,9,26,.78) 100%);"></div><img src="/assets/gets-logo-white.svg" style="position:absolute;left:26px;bottom:24px;height:32px;width:auto;max-width:60%;object-fit:contain;"><span style="position:absolute;right:20px;top:20px;padding:6px 12px;border-radius:999px;background:rgba(5,9,26,.55);backdrop-filter:blur(8px);font-size:12px;font-weight:500;letter-spacing:.12em;color:#FFFFFF;">B2B</span></div>
+        <div style="margin-top:22px;display:flex;justify-content:space-between;align-items:baseline;gap:16px;"><span style="font-size:clamp(19px,1.5vw,24px);letter-spacing:-.02em;">GETS</span><span style="display:inline-flex;align-items:center;gap:6px;font-size:14px;white-space:nowrap;">Ver caso <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"></path><path d="M8 7h9v9"></path></svg></span></div>
+        <p style="margin:8px 0 0;max-width:560px;font-size:16px;line-height:1.55;font-weight:300;color:#C9CFE3;">Comunicación clara para una empresa que trabaja con instituciones en todo Chile.</p>
+        <div style="margin-top:10px;font-size:13px;letter-spacing:.06em;color:#6B7390;">Contenido · Comunicación digital</div>
+      </a>
+      <a href="/casos/rikdom" data-case="b2c" style="display:block;color:#FFFFFF;" class="work-hover-13">
+        <div style="position:relative;aspect-ratio:7/5;border-radius:22px;overflow:hidden;"><img src="/assets/galpon-merk.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left top;transition:transform .6s cubic-bezier(.22,1,.36,1);"><div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,9,26,0) 45%,rgba(5,9,26,.78) 100%);"></div><img src="/assets/rikdom.png" style="position:absolute;left:26px;bottom:24px;height:34px;width:auto;max-width:60%;object-fit:contain;"><span style="position:absolute;right:20px;top:20px;padding:6px 12px;border-radius:999px;background:rgba(5,9,26,.55);backdrop-filter:blur(8px);font-size:12px;font-weight:500;letter-spacing:.12em;color:#FFFFFF;">B2C</span></div>
+        <div style="margin-top:22px;display:flex;justify-content:space-between;align-items:baseline;gap:16px;"><span style="font-size:clamp(19px,1.5vw,24px);letter-spacing:-.02em;">nør. by Rikdom</span><span style="display:inline-flex;align-items:center;gap:6px;font-size:14px;white-space:nowrap;">Ver caso <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"></path><path d="M8 7h9v9"></path></svg></span></div>
+        <p style="margin:8px 0 0;max-width:560px;font-size:16px;line-height:1.55;font-weight:300;color:#C9CFE3;">Una tienda minimalista, diseñada para comprar rápido y sin fricción.</p>
+        <div style="margin-top:10px;font-size:13px;letter-spacing:.06em;color:#6B7390;">Ecommerce · Web</div>
+      </a>
+      <a href="/casos/hub" data-case="b2c" style="display:block;color:#FFFFFF;" class="work-hover-14">
+        <div style="position:relative;aspect-ratio:7/5;border-radius:22px;overflow:hidden;"><img src="/assets/hub-bg.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .6s cubic-bezier(.22,1,.36,1);"><div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,9,26,0) 45%,rgba(5,9,26,.78) 100%);"></div><img src="/assets/hub-logo-white-new-trim.png" style="position:absolute;left:26px;bottom:24px;height:40px;width:auto;max-width:60%;object-fit:contain;"><span style="position:absolute;right:20px;top:20px;padding:6px 12px;border-radius:999px;background:rgba(5,9,26,.55);backdrop-filter:blur(8px);font-size:12px;font-weight:500;letter-spacing:.12em;color:#FFFFFF;">B2C</span></div>
+        <div style="margin-top:22px;display:flex;justify-content:space-between;align-items:baseline;gap:16px;"><span style="font-size:clamp(19px,1.5vw,24px);letter-spacing:-.02em;">hUB Providencia</span><span style="display:inline-flex;align-items:center;gap:6px;font-size:14px;white-space:nowrap;">Ver caso <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"></path><path d="M8 7h9v9"></path></svg></span></div>
+        <p style="margin:8px 0 0;max-width:560px;font-size:16px;line-height:1.55;font-weight:300;color:#C9CFE3;">Un feed que se ve bien y convierte visitas en reservas.</p>
+        <div style="margin-top:10px;font-size:13px;letter-spacing:.06em;color:#6B7390;">Social Media · Contenido</div>
+      </a>
+      <a href="/casos/dulce-reino" data-case="b2c" style="display:block;color:#FFFFFF;" class="work-hover-15">
+        <div style="position:relative;aspect-ratio:7/5;border-radius:22px;overflow:hidden;"><img src="/assets/dulce-reino-pasteleria.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .6s cubic-bezier(.22,1,.36,1);"><div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,9,26,0) 45%,rgba(5,9,26,.78) 100%);"></div><img src="/assets/dulcereino-logo-trim.png" style="position:absolute;left:26px;bottom:24px;height:44px;width:auto;max-width:60%;object-fit:contain;"><span style="position:absolute;right:20px;top:20px;padding:6px 12px;border-radius:999px;background:rgba(5,9,26,.55);backdrop-filter:blur(8px);font-size:12px;font-weight:500;letter-spacing:.12em;color:#FFFFFF;">B2C</span></div>
+        <div style="margin-top:22px;display:flex;justify-content:space-between;align-items:baseline;gap:16px;"><span style="font-size:clamp(19px,1.5vw,24px);letter-spacing:-.02em;">DulceReino</span><span style="display:inline-flex;align-items:center;gap:6px;font-size:14px;white-space:nowrap;">Ver caso <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"></path><path d="M8 7h9v9"></path></svg></span></div>
+        <p style="margin:8px 0 0;max-width:560px;font-size:16px;line-height:1.55;font-weight:300;color:#C9CFE3;">Una marca que hoy vende más y llega a nuevos clientes cada mes.</p>
+        <div style="margin-top:10px;font-size:13px;letter-spacing:.06em;color:#6B7390;">Contenido · Campañas</div>
+      </a>
+    </div>
+  </section>
+
+  <section data-screen-label="03 Testimonios" style="padding:0 clamp(24px,6vw,112px) clamp(80px,8vw,140px);">
+    <h2 style="margin:0;font-size:clamp(22px,1.8vw,30px);font-weight:400;letter-spacing:-.02em;color:#FFFFFF;">Lo que dicen nuestros clientes</h2>
+    <div style="margin-top:40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px;">
+      <div style="padding:clamp(28px,3vw,40px);border-radius:22px;background:#0B1230;border:1px solid rgba(138,164,255,.14);display:flex;flex-direction:column;"><p style="margin:0;font-size:clamp(17px,1.35vw,21px);line-height:1.45;font-weight:300;color:#FFFFFF;">“lowsignal se ha convertido en un aliado estratégico para nuestra red. Entendieron nuestra visión y se involucraron de verdad en el proyecto.”</p><div style="margin-top:auto;padding-top:28px;display:flex;align-items:center;gap:14px;"><img src="/assets/nicolas-munoz.jpg" style="width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:center 25%;flex:none;"><div><div style="font-size:15px;color:#FFFFFF;">Nicolás Muñoz</div><div style="margin-top:4px;font-size:13px;color:rgba(201,207,227,.6);">Director Ejecutivo, RECH</div></div></div></div>
+      <div style="padding:clamp(28px,3vw,40px);border-radius:22px;background:#0B1230;border:1px solid rgba(138,164,255,.14);display:flex;flex-direction:column;"><p style="margin:0;font-size:clamp(17px,1.35vw,21px);line-height:1.45;font-weight:300;color:#FFFFFF;">“lowsignal entendió nuestra misión desde el inicio, ayudándonos a contar nuestra historia y mostrar el impacto que generamos.”</p><div style="margin-top:auto;padding-top:28px;display:flex;align-items:center;gap:14px;"><span style="width:52px;height:52px;display:grid;place-items:center;flex:none;background:#1419E0;border-radius:50%">VW</span><div><div style="font-size:15px;color:#FFFFFF;">Valentina Wagenreld</div><div style="margin-top:4px;font-size:13px;color:rgba(201,207,227,.6);">Directora Ejecutiva, Fundación Crecer con Todos</div></div></div></div>
+      <div style="padding:clamp(28px,3vw,40px);border-radius:22px;background:#0B1230;border:1px solid rgba(138,164,255,.14);display:flex;flex-direction:column;"><p style="margin:0;font-size:clamp(17px,1.35vw,21px);line-height:1.45;font-weight:300;color:#FFFFFF;">“La experiencia con lowsignal nos ha permitido establecer redes y darnos a conocer a la comunidad.”</p><div style="margin-top:auto;padding-top:28px;display:flex;align-items:center;gap:14px;"><img src="/assets/karina-csd.jpg" style="width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:center 25%;flex:none;"><div><div style="font-size:15px;color:#FFFFFF;">Karina Ravanal</div><div style="margin-top:4px;font-size:13px;color:rgba(201,207,227,.6);">Directora, Colegio Salvador Dalí</div></div></div></div>
+    </div>
+  </section>
+
+  <section data-screen-label="CTA" style="background:#05091A;padding:clamp(100px,10vw,170px) clamp(24px,6vw,112px);text-align:center;">
+    <h2 style="margin:0 auto;max-width:1100px;font-size:clamp(28px,2.8vw,46px);line-height:1.12;font-weight:400;letter-spacing:-.035em;color:#FFFFFF;">Casi siempre, la respuesta correcta es un sistema.</h2>
+    <a href="/contacto" style="display:inline-block;margin-top:40px;padding:15px 28px;border-radius:999px;background:#1419E0;color:#FFFFFF;font-size:16px;font-weight:500;" class="work-hover-16">Conversemos</a>
+  </section>
+
+  <footer id="contact" data-screen-label="08 Footer" style="background:#05091A;padding:clamp(100px,10vw,160px) clamp(24px,6vw,112px) 36px;color:#FFFFFF;">
+    <div style="display:flex;flex-wrap:wrap;gap:56px 40px;align-items:flex-start;">
+      <div style="flex:1 1 170px;min-width:0;"><div style="font-size:12px;font-weight:500;letter-spacing:.16em;color:rgba(201,207,227,.55);">COMPANY</div><div style="margin-top:28px;display:flex;flex-direction:column;gap:clamp(16px,1.8vw,24px);font-size:clamp(17px,1.25vw,20px);line-height:1.25;color:#FFFFFF;"><a href="/work">Work</a><a href="/about">About</a><a href="/contacto">Contact</a></div></div>
+      <div style="flex:1 1 170px;min-width:0;"><div style="font-size:12px;font-weight:500;letter-spacing:.16em;color:rgba(201,207,227,.55);">CAPABILITIES</div><div style="margin-top:28px;display:flex;flex-direction:column;gap:clamp(16px,1.8vw,24px);font-size:clamp(17px,1.25vw,20px);line-height:1.25;color:#FFFFFF;"><a href="/capabilities/strategy-growth">Strategy &amp; Growth</a><a href="/capabilities/marketing-performance">Marketing &amp; Performance</a><a href="/soluciones/low-web">Digital Experiences</a><a href="/soluciones/low-apps">Technology &amp; AI</a></div></div>
+      <div style="flex:1 1 170px;min-width:0;"><div style="font-size:12px;font-weight:500;letter-spacing:.16em;color:rgba(201,207,227,.55);">INDUSTRIES</div><div style="margin-top:28px;display:flex;flex-direction:column;gap:clamp(16px,1.8vw,24px);font-size:clamp(17px,1.25vw,20px);line-height:1.25;color:#FFFFFF;"><a href="/industries/education">Education</a><a href="/industries/b2b">B2B</a><a href="/industries/b2c">B2C</a></div></div>
+      <div style="flex:1 1 170px;min-width:0;"><div style="font-size:12px;font-weight:500;letter-spacing:.16em;color:rgba(201,207,227,.55);">NEWS</div><div style="margin-top:28px;display:flex;flex-direction:column;gap:clamp(16px,1.8vw,24px);font-size:clamp(17px,1.25vw,20px);line-height:1.25;color:#FFFFFF;"><a href="/recursos/insights">Insights</a><a href="/recursos/insiders">Insiders</a></div></div>
+      <div style="flex:1.6 1 300px;min-width:0;">
+        <a href="mailto:contacto@lowsignal.cl" style="display:inline-flex;align-items:center;gap:10px;font-size:clamp(18px,1.4vw,22px);text-decoration:underline;text-underline-offset:5px;"><span style="text-decoration:none;">↳</span>contacto@lowsignal.cl</a>
+        <p style="margin:clamp(48px,5vw,80px) 0 0;font-size:clamp(18px,1.4vw,22px);line-height:1.35;font-weight:300;color:rgba(201,207,227,.6);">Desde Santiago, Chile.<br>Creciendo con empresas de todo el país.</p>
+        <div style="margin-top:34px;display:flex;flex-wrap:wrap;gap:14px;font-size:clamp(18px,1.4vw,22px);"><a href="https://cl.linkedin.com/company/lowsignalagency">LinkedIn</a><span style="color:rgba(201,207,227,.6);">/</span><a href="https://instagram.com/lowsignalagency">Instagram</a></div>
+      </div>
+    </div>
+    <div style="margin-top:clamp(100px,14vw,240px);display:flex;align-items:center;gap:clamp(28px,4vw,72px);flex-wrap:wrap;">
+      <img src="/assets/logo-lowsignal-white.png" style="height:clamp(44px,7vw,128px);width:auto;max-width:100%;">
+      <span style="width:2px;height:clamp(40px,6vw,110px);background:rgba(255,255,255,.3);"></span>
+      <span aria-label="mostly" style="height:clamp(36px,4.2vw,66px);width:auto;max-width:70%;;display:inline-flex;align-items:center;font-size:clamp(36px,5.6vw,90px);font-weight:900;letter-spacing:-.07em;line-height:1;color:white">mostly</span>
+    </div>
+    <div style="margin-top:36px;font-size:12px;letter-spacing:.14em;color:rgba(201,207,227,.6);">© LOWSIGNAL, 2026</div>
+  </footer>
+</div>
+
+
+
+
+
+<script>(()=>{const a=document.querySelector('nav a[href="#cap-dropdown"]'),m=document.getElementById('cap-dropdown');if(a&&m){const p=m.parentElement;a.addEventListener('mouseenter',()=>{if(matchMedia('(hover:hover)').matches)m.hidden=false});a.addEventListener('click',e=>{e.preventDefault();m.hidden=!m.hidden});p.addEventListener('mouseleave',()=>m.hidden=true);document.addEventListener('keydown',e=>{if(e.key==='Escape')m.hidden=true});}const logo=document.querySelector('img[src="/assets/logo-lowsignal-white.png"]');if(logo){const link=document.createElement('a');link.href='/';logo.replaceWith(link);link.append(logo);}const h=document.querySelector('#work-nav-shell header');if(h){const sync=()=>document.documentElement.style.setProperty('--work-nav-height',h.getBoundingClientRect().height+'px');sync();if('ResizeObserver'in window)new ResizeObserver(sync).observe(h)}const buttons=[...document.querySelectorAll('[data-filter]')],cards=[...document.querySelectorAll('[data-case]')];function filter(k){buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===k)));cards.forEach(c=>c.hidden=k!=='all'&&c.dataset.case!==k)}buttons.forEach(b=>b.onclick=()=>filter(b.dataset.filter));filter('all')})();</script></body></html>
