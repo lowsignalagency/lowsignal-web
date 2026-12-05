@@ -57,3 +57,13 @@ body.ls-home .home-recap-card>div:first-child{padding:12px!important}
 body.ls-home section[data-screen-label="07 CTA"]{min-height:420px!important}
 }
 @media(max-width:480px){section[data-screen-label="03 Equipo"] div[style*="grid-template-columns"]{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:16px!important}section[data-screen-label="03 Equipo"] a,section[data-screen-label="03 Equipo"] button{max-width:100%}section[data-screen-label="03 Equipo"] p{font-size:13px!important}footer>div:first-child>div{flex-basis:125px!important}}
+/* Mobile card overflow and menu separators */
+@media(max-width:800px){
+#ls-mobile-nav #ls-mobile-cap{border-bottom:1px solid #ffffff1a!important;border-radius:0!important}
+#ls-mobile-nav #ls-mobile-toggle[aria-expanded="true"] svg{transform:rotate(90deg)}
+section[data-screen-label="06 Para quién"]>div{min-height:0!important;height:auto!important;display:flex!important;align-items:flex-end;overflow:hidden!important}
+section[data-screen-label="06 Para quién"]>div>div:last-child{position:relative!important;inset:auto!important;width:100%!important;max-width:none!important;padding:44px 28px!important;margin:0!important;z-index:2}
+section[data-screen-label="06 Para quién"]>div>div:first-child{background:linear-gradient(155deg,#4A63D8 0%,#1419E0 24%,#0B1160 48%,#05091A 90%)!important}
+section[data-screen-label="06 Para quién"] h2{line-height:1.2!important;margin:0!important}
+section[data-screen-label="06 Para quién"] p{max-width:100%!important;line-height:1.6!important}
+}
